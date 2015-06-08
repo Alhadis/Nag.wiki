@@ -1,3 +1,44 @@
+Nag
+===
+
+Display automatic callouts to a user, unless they've been previously dismissed. Suitable for subscription popups, greetings, notifications of new features, etc.
+
+1. [Usage](#usage)
+2. [Option Reference](#option-reference)
+	1. [cookieName](#cookiename)
+	2. [eventName](#eventname)
+	3. [eventTarget](#eventtarget)
+	4. [onHide](#onhide)
+	5. [onShow](#onshow)
+	6. [showAfter](#showafter)
+	7. [showClass](#showclass)
+	8. [verbose](#verbose)
+
+
+## Usage
+
+First argument is a reference to an HTML element:
+```js
+var element	=	document.querySelector("#subscribe-now");
+var nag		=	new Nag(element);
+```
+
+Second argument is an optional hash of properties to fine-tune the Nag's behaviour:
+```js
+/** Possible options and their default values are depicted below: */
+var nag	=	new Nag(element, {
+	cookieName:		element.id ? "shown-"+element.id : "nag-dismissed",
+	eventName:		"scroll",
+	eventTarget:	window,
+	onHide:			function(){},
+	onShow:			function(){},
+	showAfter:		4000,
+	showClass:		"show",
+	verbose:		false
+});
+```
+
+
 ## Option Reference
 
 ### cookieName
